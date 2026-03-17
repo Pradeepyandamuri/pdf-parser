@@ -20,6 +20,28 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database Setup
+
+This project uses PostgreSQL for the database.
+
+1.  Make sure you have PostgreSQL installed and running.
+2.  Create a new database.
+3.  Create a `.env.local` file in the root of the project and add the following environment variables:
+
+    ```
+    DB_HOST=your_db_host
+    DB_USER=your_db_user
+    DB_PASSWORD=your_db_password
+    DB_NAME=your_db_name
+    JWT_SECRET=your_jwt_secret
+    ```
+
+4.  Run the `db/init.sql` script to create the `users` table:
+
+    ```bash
+    psql -h your_db_host -U your_db_user -d your_db_name -f db/init.sql
+    ```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
